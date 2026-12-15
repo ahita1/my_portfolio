@@ -1,30 +1,14 @@
 import {
   mobile,
   backend,
-  creator,
   web,
   javascript,
   typescript,
   html,
   css,
   reactjs,
-  redux,
-  tailwind,
-  nodejs,
-  mongodb,
   git,
-  figma,
   docker,
-  meta,
-  starbucks,
-  tesla,
-  shopify,
-  carrent,
-  jobit,
-  tripguide,
-  GameHub,
-  carTrip,
-  threejs,
 } from "../assets";
 
 export const navLinks = [
@@ -44,238 +28,155 @@ export const navLinks = [
 
 const services = [
   {
-    title: "Front-end Web Developer",
+    title: "Full-stack Web Applications",
     icon: web,
   },
   {
-    title: "Flutter Developer For Mobile App",
-    icon: mobile,
-  },
-  {
-    title: "Back-end Developer",
+    title: "Healthcare AI Integration",
     icon: backend,
   },
   {
-    title: "Vue.Js Developer",
-    icon: creator,
+    title: "Cloud Infrastructure & DevOps",
+    icon: backend,
+  },
+  {
+    title: "Cross-platform Mobile Apps",
+    icon: mobile,
   },
 ];
 
+const makeSkillIcon = (label, color) => {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect width="128" height="128" rx="24" fill="${color}"/><text x="64" y="78" text-anchor="middle" font-family="Arial,sans-serif" font-size="${label.length > 3 ? 32 : 44}" font-weight="700" fill="#fff">${label}</text></svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+};
+
 const technologies = [
-  {
-    name: "HTML 5",
-    icon: html,
-  },
-  {
-    name: "CSS 3",
-    icon: css,
-  },
-  {
-    name: "JavaScript",
-    icon: javascript,
-  },
-  {
-    name: "TypeScript",
-    icon: typescript,
-  },
-  {
-    name: "React JS",
-    icon: reactjs,
-  },
-  {
-    name: "Redux Toolkit",
-    icon: redux,
-  },
-  {
-    name: "Tailwind CSS",
-    icon: tailwind,
-  },
-  {
-    name: "Node JS",
-    icon: nodejs,
-  },
-  {
-    name: "MongoDB",
-    icon: mongodb,
-  },
-  {
-    name: "Three JS",
-    icon: threejs,
-  },
-  {
-    name: "git",
-    icon: git,
-  },
-  {
-    name: "figma",
-    icon: figma,
-  },
-  {
-    name: "docker",
-    icon: docker,
-  },
+  { name: "Python", icon: makeSkillIcon("Py", "#3776AB") },
+  { name: "JavaScript", icon: javascript },
+  { name: "TypeScript", icon: typescript },
+  { name: "SQL", icon: makeSkillIcon("SQL", "#4479A1") },
+  { name: "HTML", icon: html },
+  { name: "CSS", icon: css },
+  { name: "React", icon: reactjs },
+  { name: "Vue.js", icon: makeSkillIcon("Vue", "#42B883") },
+  { name: "Flutter", icon: makeSkillIcon("Fl", "#02569B") },
+  { name: "FastAPI", icon: makeSkillIcon("API", "#009688") },
+  { name: "Django", icon: makeSkillIcon("Dj", "#092E20") },
+  { name: "Express.js", icon: makeSkillIcon("Ex", "#444444") },
+  { name: "PostgreSQL", icon: makeSkillIcon("Pg", "#4169E1") },
+  { name: "Google Cloud", icon: makeSkillIcon("GCP", "#4285F4") },
+  { name: "Docker", icon: docker },
+  { name: "Kubernetes", icon: makeSkillIcon("K8s", "#326CE5") },
+  { name: "Terraform", icon: makeSkillIcon("Tf", "#7B42BC") },
+  { name: "Cloud Run", icon: makeSkillIcon("Run", "#4285F4") },
+  { name: "GKE", icon: makeSkillIcon("GKE", "#326CE5") },
+  { name: "CI/CD", icon: makeSkillIcon("CI/CD", "#326CE5") },
+  { name: "LLM Integration", icon: makeSkillIcon("LLM", "#915EFF") },
+  { name: "Generative AI", icon: makeSkillIcon("GenAI", "#915EFF") },
+  { name: "NLP", icon: makeSkillIcon("NLP", "#00A896") },
+  { name: "AI Inference", icon: makeSkillIcon("AI", "#00A896") },
+  { name: "Git", icon: git },
+  { name: "Linux", icon: makeSkillIcon("Lin", "#FCC624") },
 ];
 
 const experiences = [
   {
-    title: "React.js Developer",
-    company_name: "Freelancing",
-    icon: starbucks,
+    title: "Full-Stack & DevOps Engineer",
+    company_name: "Ethix",
+    icon: backend,
     iconBg: "#383E56",
-    date: "March 2020 - present",
+    date: "Feb 2024 - Present · Remote, Addis Ababa",
     points: [
-      "Developing and maintaining web applications using React.js and other related technologies.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
+      "Build healthcare web features with React, Python, FastAPI, Django, PostgreSQL, and REST APIs.",
+      "Contribute to Encephalon, an AI inference engine for DICOM pathology and measurements, and Reviewer, which compares human and AI imaging analyses.",
+      "Designed Cora, a hospital-facing API platform for securely delivering AI inference services to medical networks.",
+      "Deploy and automate services on Google Cloud with GKE, Cloud Run, Terraform, and CI/CD improvements.",
+      "Build internal tools for billing, real estate, and promotional media workflows.",
     ],
   },
   {
-    title: "Flutter Developer",
-    company_name: "Freelancing",
-    icon: tesla,
+    title: "Freelance Full-Stack AI Software Engineer",
+    company_name: "Upwork",
+    icon: web,
     iconBg: "#E6DEDD",
-    date: "Jan 2021 - Feb 2023",
+    date: "Nov 2023 - Apr 2026 · Remote",
     points: [
-      "Developing and maintaining web applications using React.js and other related technologies.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
+      "Built an AI video production pipeline with Python and Remotion.",
+      "Fixed a Python workflow for downloading YouTube videos and set up a WhatsApp chatbot with Twilio.",
+      "Completed 7 contracts and earned a 100% Job Success Score on Upwork.",
     ],
   },
   {
-    title: "Back-end Developer",
-    company_name: "SantimPay",
-    icon: shopify,
+    title: "Mobile Application Developer · Flutter",
+    company_name: "Origin Technologies",
+    icon: mobile,
     iconBg: "#383E56",
-    date: "Jan 2021 - Jan 2023",
+    date: "Apr 2024 - Jul 2024 · Addis Ababa",
     points: [
-      "Developing and maintaining web applications using React.js and other related technologies.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
+      "Developed a cross-platform real estate app for iOS and Android with live property listings, agency portals, and account management.",
+      "Built adaptive interfaces and integrated REST services for real-time synchronization.",
+      "Improved responsiveness, state management, and app stability across platforms.",
     ],
   },
   {
-    title: "Vue.js",
-    company_name: "On Upwork and On Individual Projects",
-    icon: meta,
+    title: "Full-Stack Developer Intern",
+    company_name: "SantimPay Financial Solutions",
+    icon: backend,
     iconBg: "#E6DEDD",
-    date: "Jan 2023 - Present",
+    date: "Feb 2023 - Jul 2024 · Addis Ababa",
     points: [
-      "Developing and maintaining web applications using React.js and other related technologies.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
+      "Built fintech features for payment gateway integrations and digital banking with Express.js, PostgreSQL, and Vue.js.",
+      "Implemented secure transaction workflows and responsive interfaces for financial operations.",
     ],
-  },
-];
-
-const testimonials = [
-  {
-    testimonial:
-      "I thought it was impossible to make a website as beautiful as our product, but Rick proved me wrong.",
-    name: "Sara Lee",
-    designation: "CFO",
-    company: "Acme Co",
-    image: "https://randomuser.me/api/portraits/women/4.jpg",
-  },
-  {
-    testimonial:
-      "I've never met a web developer who truly cares about their clients' success like Rick does.",
-    name: "Chris Brown",
-    designation: "COO",
-    company: "DEF Corp",
-    image: "https://randomuser.me/api/portraits/men/5.jpg",
-  },
-  {
-    testimonial:
-      "After Rick optimized our website, our traffic increased by 50%. We can't thank them enough!",
-    name: "Lisa Wang",
-    designation: "CTO",
-    company: "456 Enterprises",
-    image: "https://randomuser.me/api/portraits/women/6.jpg",
   },
 ];
 
 const projects = [
   {
-    name: "Car Trip Website",
+    name: "Healthcare AI Platform",
     description:
-      "Web-based platform that allows users to search, book, and manage car rentals from various providers, providing a convenient and efficient solution for transportation needs.",
+      "Healthcare products for medical imaging workflows: AI inference for DICOM pathology and measurements, human-versus-AI analysis review, and secure hospital API delivery.",
     tags: [
-      {
-        name: "Vue.js",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "MongoDB",
-        color: "green-text-gradient",
-      },
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "Express.js",
-        color: "pink-text-gradient",
-      },
+      { name: "React", color: "blue-text-gradient" },
+      { name: "FastAPI / Django", color: "green-text-gradient" },
+      { name: "DICOM AI", color: "pink-text-gradient" },
+      { name: "Google Cloud", color: "blue-text-gradient" },
     ],
-    image: carTrip,
-    source_code_link: "https://github.com/ahita1/Car-trip-website-Nuxt3",
+    visual: "Healthcare · AI · Cloud",
   },
   {
-    name: "GameHub",
+    name: "Real Estate Mobile App",
     description:
-      "GameHub is a video game discovery web app that helps you find new and interesting games to play. With GameHub, you can search for games by platform, genre, and more.",
+      "Cross-platform property app with real-time listings, agency portals, account management, and REST-backed synchronization for iOS and Android.",
     tags: [
-      {
-        name: "React.js",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Next.JS",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "GameHub website",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Online Free Movie Api",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Chakra UI",
-        color: "pink-text-gradient",
-      },
+      { name: "Flutter", color: "blue-text-gradient" },
+      { name: "REST APIs", color: "green-text-gradient" },
+      { name: "Mobile", color: "pink-text-gradient" },
     ],
-    image: GameHub,
-    source_code_link: "https://github.com/ahita1/Ahita-Soll-Game-list",
+    visual: "Property · Mobile",
   },
-
-
   {
-    name: "Booking website",
+    name: "Fintech & Digital Banking",
     description:
-      "A comprehensive travel booking platform that allows users to book flights, hotels, and rental cars, and offers curated recommendations for popular destinations.",
+      "Payment gateway and digital banking features with secure transaction workflows and responsive interfaces for core financial operations.",
     tags: [
-      {
-        name: "Nuxt.js",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Express.js",
-        color: "green-text-gradient",
-      },
-      {
-        name: "css",
-        color: "pink-text-gradient",
-      },
+      { name: "Express.js", color: "blue-text-gradient" },
+      { name: "PostgreSQL", color: "green-text-gradient" },
+      { name: "Vue.js", color: "pink-text-gradient" },
     ],
-    image: tripguide,
-    source_code_link: "https://github.com/ahita1",
+    visual: "Fintech · APIs",
+  },
+  {
+    name: "University Inventory Management",
+    description:
+      "Final project: an inventory tracking platform for university department assets, with administrative workflows and REST APIs for campus-wide updates and record keeping.",
+    tags: [
+      { name: "Python", color: "blue-text-gradient" },
+      { name: "Django", color: "green-text-gradient" },
+      { name: "SQL", color: "pink-text-gradient" },
+    ],
+    visual: "Education · Full-stack",
   },
 ];
 
-export { services, technologies, experiences, testimonials, projects };
+export { services, technologies, experiences, projects };

@@ -40,24 +40,35 @@ const About = () => {
     <>
       <motion.div variants={textVariant()}>
         <p className={styles.sectionSubText}>About Me</p>
-        <h2 className={styles.sectionHeadText}>You Wanna know about me🙊</h2>
+        <h2 className={styles.sectionHeadText}>About me.</h2>
       </motion.div>
 
       <motion.p
         variants={fadeIn("", "", 0.1, 1)}
         className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
       >
-        I'm a skilled Full-stack Website Developer with experience in TypeScript ,
-        JavaScript and Python, and expertise in frameworks and Libraries like Vue.js , React, Node.js, Express.JS , Django and
-        Three.js. I'm a quick learner and collaborate closely with clients to
-        create efficient, scalable, and user-friendly solutions that solve
-        real-world problems. Let's work together to turn your vision into a reality
+        I'm a full-stack software and AI engineer with experience building healthcare, fintech, mobile, and cloud-hosted products. I work across React and Vue interfaces, Python APIs, PostgreSQL data systems, and Google Cloud deployments. My recent work includes medical imaging AI integrations, hospital API infrastructure, and internal tools. I earned a BSc in Software Engineering from Debre Markos University, graduating with a 3.82 / 4.00 GPA.
       </motion.p>
 
       <div className='mt-20 flex flex-wrap gap-10'>
         {services.map((service, index) => (
           <ServiceCard key={service.title} index={index} {...service} />
         ))}
+      </div>
+
+      <div className='mt-14 grid md:grid-cols-2 gap-8 max-w-4xl'>
+        <div>
+          <h3 className='text-white text-xl font-bold'>Education</h3>
+          <p className='mt-3 text-secondary leading-7'>BSc, Software Engineering<br />Debre Markos University · July 2024<br />Cumulative GPA: 3.82 / 4.00</p>
+        </div>
+        <div>
+          <h3 className='text-white text-xl font-bold'>Recognition</h3>
+          <p className='mt-3 text-secondary leading-7'>ICPC certified competitor · Software Engineering Student Ambassador · Upwork Front-End Development certification</p>
+        </div>
+        <div>
+          <h3 className='text-white text-xl font-bold'>Languages</h3>
+          <p className='mt-3 text-secondary leading-7'>English · Professional working proficiency<br />Amharic and Oromiffa · Native / fluent</p>
+        </div>
       </div>
     </>
   );

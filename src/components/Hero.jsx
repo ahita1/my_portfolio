@@ -18,13 +18,11 @@ const Hero = () => {
           <h1 className={`${styles.heroHeadText} text-white`}>
             Hi, I'm <span className='text-[#915EFF]'>Ahunem</span>
           </h1>
-          <h1 className="text-3xl">
-            Nick Name <span className='text-[#915EFF]'>Ahita</span>
-          </h1>
           <p className={`${styles.heroSubText} mt-2 text-white-100 mb-7`}>
-            I'm a full-stack website developer <br className='sm:block hidden' />
-            I can develop a fully fledged Pixel perfect Functional website
+            Full-Stack Software & AI Engineer <br className='sm:block hidden' />
+            Building healthcare, fintech, web, and cloud products.
           </p>
+          <p className='text-secondary text-[16px]'>Addis Ababa, Ethiopia</p>
         </div>
       </div>
 

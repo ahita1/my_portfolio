@@ -15,6 +15,7 @@ const ProjectCard = ({
   tags,
   image,
   source_code_link,
+  visual,
 }) => {
   return (
     <motion.div variants={fadeIn("up", "spring", index * 0.5, 0.75)}>
@@ -26,16 +27,28 @@ const ProjectCard = ({
         }}
         className='bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full'
       >
-        <div className='relative w-full h-[230px]'>
-          <img
-            src={image}
-            alt='project_image'
-            className='w-full h-full object-cover rounded-2xl'
-          />
+        <div className='relative w-full h-[230px] overflow-hidden rounded-2xl'>
+          {image ? (
+            <img
+              src={image}
+              alt={`${name} project preview`}
+              className='w-full h-full object-cover'
+            />
+          ) : (
+            <div className='w-full h-full bg-gradient-to-br from-[#211e35] via-[#151030] to-[#0b1025] flex flex-col justify-end p-6'>
+              <div className='absolute top-8 right-8 w-24 h-24 rounded-full border border-[#915EFF]/30' />
+              <div className='absolute top-12 right-12 w-16 h-16 rounded-full border border-[#00cea8]/30' />
+              <span className='text-[#00cea8] uppercase tracking-[0.22em] text-xs'>{visual}</span>
+              <span className='text-white text-2xl font-bold mt-2'>{name}</span>
+            </div>
+          )}
 
-          <div className='absolute inset-0 flex justify-end m-3 card-img_hover'>
+          {source_code_link && <div className='absolute inset-0 flex justify-end m-3 card-img_hover'>
             <div
-              onClick={() => window.open(source_code_link, "_blank")}
+              onClick={() => window.open(source_code_link, "_blank", "noopener,noreferrer")}
+              role='link'
+              tabIndex={0}
+              onKeyDown={(event) => event.key === "Enter" && window.open(source_code_link, "_blank", "noopener,noreferrer")}
               className='black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer'
             >
               <img
@@ -44,7 +57,7 @@ const ProjectCard = ({
                 className='w-1/2 h-1/2 object-contain'
               />
             </div>
-          </div>
+          </div>}
         </div>
 
         <div className='mt-5'>
@@ -80,11 +93,7 @@ const Works = () => {
           variants={fadeIn("", "", 0.1, 1)}
           className='mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]'
         >
-          Following projects showcases my skills and experience through
-          real-world examples of my work. Each project is briefly described with
-          links to code repositories and live demos in it. It reflects my
-          ability to solve complex problems, work with different technologies,
-          and manage projects effectively.
+          Selected projects and product areas from my work across healthcare AI, mobile apps, fintech, and university systems. Some work was completed as part of a team or for an employer and does not have a public source repository.
         </motion.p>
       </div>
 
