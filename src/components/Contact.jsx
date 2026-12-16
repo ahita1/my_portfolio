@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 
 import { styles } from "../styles";
+import { profileUrls } from "../constants";
 import { EarthCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
 import { slideIn } from "../utils/motion";
@@ -61,7 +62,17 @@ const Contact = () => {
         <p className={styles.sectionSubText}>Get in touch with Ahunem</p>
         <h3 className={styles.sectionHeadText}>Contact.</h3>
 
-        <form ref={formRef} onSubmit={handleSubmit} className='mt-12 flex flex-col gap-8'>
+        <div className='mt-5 flex flex-wrap gap-x-5 gap-y-2'>
+          <a href={`mailto:${emailAddress}`} className={styles.textLink}>Email</a>
+          <a href={profileUrls.linkedIn} target='_blank' rel='noopener noreferrer' className={styles.textLink}>
+            LinkedIn<span aria-hidden='true'>↗</span>
+          </a>
+          <a href={profileUrls.upwork} target='_blank' rel='noopener noreferrer' className={styles.textLink}>
+            Hire me on Upwork<span aria-hidden='true'>↗</span>
+          </a>
+        </div>
+
+        <form ref={formRef} onSubmit={handleSubmit} className='mt-8 flex flex-col gap-8'>
           <label className='flex flex-col'>
             <span className='text-white font-medium mb-4'>Your Name</span>
             <input

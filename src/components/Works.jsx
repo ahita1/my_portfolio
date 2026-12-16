@@ -21,6 +21,7 @@ const ProjectCard = ({
   visual,
   website,
   websiteLabel = `Visit ${name}`,
+  demoUrl,
 }) => {
   return (
     <motion.article id={id} className='scroll-mt-28' variants={fadeIn("up", "spring", index * 0.5, 0.75)}>
@@ -96,15 +97,25 @@ const ProjectCard = ({
           ))}
         </div>
 
-        {website && (
-          <a
-            href={website}
-            target='_blank'
-            rel='noopener noreferrer'
-            className='mt-4 inline-flex items-center gap-1 text-sm font-medium text-white underline decoration-secondary underline-offset-4 hover:decoration-white'
-          >
-            {websiteLabel}<span aria-hidden='true'>↗</span>
-          </a>
+        {(website || demoUrl) && (
+          <div className='mt-4 flex flex-wrap gap-x-5 gap-y-2'>
+            {website && (
+              <a href={website} target='_blank' rel='noopener noreferrer' className={styles.textLink}>
+                {websiteLabel}<span aria-hidden='true'>↗</span>
+              </a>
+            )}
+            {demoUrl && (
+              <a
+                href={demoUrl}
+                target='_blank'
+                rel='noopener noreferrer'
+                aria-label={`Watch ${name} demo`}
+                className={styles.textLink}
+              >
+                Watch demo<span aria-hidden='true'>↗</span>
+              </a>
+            )}
+          </div>
         )}
       </Tilt>
     </motion.article>

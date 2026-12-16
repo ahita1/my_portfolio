@@ -11,6 +11,12 @@ import {
   docker,
 } from "../assets";
 
+export const profileUrls = {
+  linkedIn: "https://www.linkedin.com/in/ahunem-nigussie-a5a486366/",
+  gitHub: "https://github.com/ahita1",
+  upwork: "https://www.upwork.com/freelancers/~0139d158a09317394c",
+};
+
 export const navLinks = [
   {
     id: "about",
@@ -97,6 +103,7 @@ const experiences = [
   {
     title: "Freelance Full-Stack AI Software Engineer",
     company_name: "Upwork",
+    profileUrl: profileUrls.upwork,
     icon: web,
     iconBg: "#E6DEDD",
     date: "Nov 2023 - Apr 2026 · Remote",
@@ -175,6 +182,7 @@ const projects = [
     image: "/scenestate-preview.webp",
     imageAlt: "A presenter in a kitchen from the SceneState virtual tour demo",
     website: "https://scenestate.ai/",
+    demoUrl: "https://ethix.io/static/images/work/scenestate-tour.mp4",
   },
   {
     id: "fintech-digital-banking",

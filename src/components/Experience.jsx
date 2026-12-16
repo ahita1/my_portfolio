@@ -52,6 +52,17 @@ const ExperienceCard = ({ experience }) => {
           </li>
         ))}
       </ul>
+
+      {experience.profileUrl && (
+        <a
+          href={experience.profileUrl}
+          target='_blank'
+          rel='noopener noreferrer'
+          className={`mt-4 ${styles.textLink}`}
+        >
+          View {experience.company_name} profile<span aria-hidden='true'>↗</span>
+        </a>
+      )}
     </VerticalTimelineElement>
   );
 };
