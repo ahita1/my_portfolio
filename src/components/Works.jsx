@@ -10,15 +10,17 @@ import { fadeIn, textVariant } from "../utils/motion";
 
 const ProjectCard = ({
   index,
+  id,
   name,
   description,
   tags,
   image,
+  imageAlt,
   source_code_link,
   visual,
 }) => {
   return (
-    <motion.div variants={fadeIn("up", "spring", index * 0.5, 0.75)}>
+    <motion.article id={id} className='scroll-mt-28' variants={fadeIn("up", "spring", index * 0.5, 0.75)}>
       <Tilt
         options={{
           max: 45,
@@ -31,7 +33,8 @@ const ProjectCard = ({
           {image ? (
             <img
               src={image}
-              alt={`${name} project preview`}
+              alt={imageAlt ?? `${name} project preview`}
+              loading='lazy'
               className='w-full h-full object-cover'
             />
           ) : (
@@ -76,7 +79,7 @@ const ProjectCard = ({
           ))}
         </div>
       </Tilt>
-    </motion.div>
+    </motion.article>
   );
 };
 
@@ -84,8 +87,7 @@ const Works = () => {
   return (
     <>
       <motion.div variants={textVariant()}>
-        <p className={`${styles.sectionSubText} `}>My work</p>
-        <h2 className={`${styles.sectionHeadText}`}>Projects.</h2>
+        <h2 className={styles.sectionHeadText}>Selected Work</h2>
       </motion.div>
 
       <div className='w-full flex'>
@@ -93,17 +95,17 @@ const Works = () => {
           variants={fadeIn("", "", 0.1, 1)}
           className='mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]'
         >
-          Selected projects and product areas from my work across healthcare AI, mobile apps, fintech, and university systems. Some work was completed as part of a team or for an employer and does not have a public source repository.
+          Projects across healthcare AI, mobile apps, fintech, and university systems.
         </motion.p>
       </div>
 
-      <div className='mt-20 flex flex-wrap gap-7'>
+      <div className='mt-10 flex flex-wrap gap-7'>
         {projects.map((project, index) => (
-          <ProjectCard key={`project-${index}`} index={index} {...project} />
+          <ProjectCard key={project.name} index={index} {...project} />
         ))}
       </div>
     </>
   );
 };
 
-export default SectionWrapper(Works, "");
+export default SectionWrapper(Works, "projects");

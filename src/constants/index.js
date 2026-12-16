@@ -89,7 +89,7 @@ const experiences = [
     points: [
       "Build healthcare web features with React, Python, FastAPI, Django, PostgreSQL, and REST APIs.",
       "Contribute to Encephalon, an AI inference engine for DICOM pathology and measurements, and Reviewer, which compares human and AI imaging analyses.",
-      "Designed Cora, a hospital-facing API platform for securely delivering AI inference services to medical networks.",
+      "Designed a hospital-facing API platform for securely delivering AI inference services to medical networks.",
       "Deploy and automate services on Google Cloud with GKE, Cloud Run, Terraform, and CI/CD improvements.",
       "Build internal tools for billing, real estate, and promotional media workflows.",
     ],
@@ -133,16 +133,17 @@ const experiences = [
 
 const projects = [
   {
-    name: "Healthcare AI Platform",
+    id: "hospital-ai-integration",
+    name: "Hospital AI Integration",
     description:
-      "Healthcare products for medical imaging workflows: AI inference for DICOM pathology and measurements, human-versus-AI analysis review, and secure hospital API delivery.",
+      "Designed a hospital-facing API platform for securely delivering AI inference services to medical networks.",
     tags: [
-      { name: "React", color: "blue-text-gradient" },
-      { name: "FastAPI / Django", color: "green-text-gradient" },
-      { name: "DICOM AI", color: "pink-text-gradient" },
-      { name: "Google Cloud", color: "blue-text-gradient" },
+      { name: "REST APIs", color: "blue-text-gradient" },
+      { name: "Medical Imaging", color: "green-text-gradient" },
+      { name: "AI Integration", color: "pink-text-gradient" },
     ],
-    visual: "Healthcare · AI · Cloud",
+    image: "/hospital-ai-illustration.jpg",
+    imageAlt: "Illustration of translucent violet imaging layers",
   },
   {
     name: "Real Estate Mobile App",
