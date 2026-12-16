@@ -20,6 +20,7 @@ const ProjectCard = ({
   source_code_link,
   visual,
   website,
+  websiteLabel = `Visit ${name}`,
 }) => {
   return (
     <motion.article id={id} className='scroll-mt-28' variants={fadeIn("up", "spring", index * 0.5, 0.75)}>
@@ -102,7 +103,7 @@ const ProjectCard = ({
             rel='noopener noreferrer'
             className='mt-4 inline-flex items-center gap-1 text-sm font-medium text-white underline decoration-secondary underline-offset-4 hover:decoration-white'
           >
-            Visit {name}<span aria-hidden='true'>↗</span>
+            {websiteLabel}<span aria-hidden='true'>↗</span>
           </a>
         )}
       </Tilt>

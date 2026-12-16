@@ -177,15 +177,18 @@ const projects = [
     website: "https://scenestate.ai/",
   },
   {
+    id: "fintech-digital-banking",
     name: "Fintech & Digital Banking",
     description:
-      "Payment gateway and digital banking features with secure transaction workflows and responsive interfaces for core financial operations.",
+      "At SantimPay, I built payment gateway and digital banking features, including secure transaction workflows and responsive interfaces.",
     tags: [
       { name: "Express.js", color: "blue-text-gradient" },
       { name: "PostgreSQL", color: "green-text-gradient" },
       { name: "Vue.js", color: "pink-text-gradient" },
     ],
     visual: "Fintech · APIs",
+    website: "https://www.santimpay.com/",
+    websiteLabel: "Visit SantimPay",
   },
   {
     name: "University Inventory Management",
