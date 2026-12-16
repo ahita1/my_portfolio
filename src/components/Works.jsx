@@ -16,8 +16,10 @@ const ProjectCard = ({
   tags,
   image,
   imageAlt,
+  screenshots,
   source_code_link,
   visual,
+  website,
 }) => {
   return (
     <motion.article id={id} className='scroll-mt-28' variants={fadeIn("up", "spring", index * 0.5, 0.75)}>
@@ -37,6 +39,20 @@ const ProjectCard = ({
               loading='lazy'
               className='w-full h-full object-cover'
             />
+          ) : screenshots ? (
+            <div className='flex h-full'>
+              {screenshots.map(({ src, alt }) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt={alt}
+                  loading='lazy'
+                  width='300'
+                  height='650'
+                  className='h-full min-w-0 flex-1 object-cover'
+                />
+              ))}
+            </div>
           ) : (
             <div className='w-full h-full bg-gradient-to-br from-[#211e35] via-[#151030] to-[#0b1025] flex flex-col justify-end p-6'>
               <div className='absolute top-8 right-8 w-24 h-24 rounded-full border border-[#915EFF]/30' />
@@ -78,6 +94,17 @@ const ProjectCard = ({
             </p>
           ))}
         </div>
+
+        {website && (
+          <a
+            href={website}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='mt-4 inline-flex items-center gap-1 text-sm font-medium text-white underline decoration-secondary underline-offset-4 hover:decoration-white'
+          >
+            Visit {name}<span aria-hidden='true'>↗</span>
+          </a>
+        )}
       </Tilt>
     </motion.article>
   );
@@ -95,7 +122,7 @@ const Works = () => {
           variants={fadeIn("", "", 0.1, 1)}
           className='mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]'
         >
-          Projects across healthcare AI, mobile apps, fintech, and university systems.
+          Mobile and web projects across construction, healthcare, fintech, and education.
         </motion.p>
       </div>
 

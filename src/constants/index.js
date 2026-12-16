@@ -133,6 +133,23 @@ const experiences = [
 
 const projects = [
   {
+    id: "bidbeam-ai",
+    name: "BidBeam AI",
+    description:
+      "I helped build this iOS and Android app for contractors. It uses AI to turn jobsite photos, videos, and voice notes into scopes of work, editable estimates, and client proposals.",
+    tags: [
+      { name: "Mobile", color: "blue-text-gradient" },
+      { name: "Applied AI", color: "green-text-gradient" },
+      { name: "Estimating", color: "pink-text-gradient" },
+    ],
+    website: "https://bidbeam.ai/",
+    screenshots: [
+      { src: "/bidbeam/capture.webp", alt: "Capture a renovation site with the BidBeam phone camera" },
+      { src: "/bidbeam/scope.webp", alt: "Use AI to turn jobsite details into a scope of work" },
+      { src: "/bidbeam/price.webp", alt: "Estimate labor and materials using local pricing" },
+    ],
+  },
+  {
     id: "hospital-ai-integration",
     name: "Hospital AI Integration",
     description:
