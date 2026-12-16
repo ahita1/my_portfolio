@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 
@@ -9,49 +9,50 @@ import { SectionWrapper } from "../hoc";
 import { slideIn } from "../utils/motion";
 
 const emailAddress = "ahitafani833@gmail.com";
+const initialForm = { name: "", email: "", message: "" };
+const {
+  VITE_APP_EMAILJS_SERVICE_ID: serviceId,
+  VITE_APP_EMAILJS_TEMPLATE_ID: templateId,
+  VITE_APP_EMAILJS_PUBLIC_KEY: publicKey,
+} = import.meta.env;
+const canSendDirectly = Boolean(serviceId && templateId && publicKey);
 
 const Contact = () => {
-  const formRef = useRef();
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [loading, setLoading] = useState(false);
+  const [form, setForm] = useState(initialForm);
+  const [status, setStatus] = useState("idle");
 
   const handleChange = ({ target: { name, value } }) => {
     setForm((current) => ({ ...current, [name]: value }));
+    setStatus("idle");
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    setLoading(true);
+    if (status === "sending") return;
 
-    const { VITE_APP_EMAILJS_SERVICE_ID, VITE_APP_EMAILJS_TEMPLATE_ID, VITE_APP_EMAILJS_PUBLIC_KEY } = import.meta.env;
-    const message = {
-      from_name: form.name,
-      from_email: form.email,
-      to_name: "Ahunem Nigussie",
-      to_email: emailAddress,
-      message: form.message,
-    };
-
-    if (VITE_APP_EMAILJS_SERVICE_ID && VITE_APP_EMAILJS_TEMPLATE_ID && VITE_APP_EMAILJS_PUBLIC_KEY) {
-      emailjs
-        .send(VITE_APP_EMAILJS_SERVICE_ID, VITE_APP_EMAILJS_TEMPLATE_ID, message, VITE_APP_EMAILJS_PUBLIC_KEY)
-        .then(() => {
-          alert("Thank you. Ahunem will get back to you as soon as possible.");
-          setForm({ name: "", email: "", message: "" });
-        })
-        .catch((error) => {
-          console.error(error);
-          alert("The message could not be sent. Please email Ahunem directly.");
-        })
-        .finally(() => setLoading(false));
+    if (!canSendDirectly) {
+      const subject = encodeURIComponent(`Portfolio message from ${form.name}`);
+      const body = encodeURIComponent(`${form.message}\n\nFrom: ${form.name} (${form.email})`);
+      window.location.href = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
       return;
     }
 
-    const subject = encodeURIComponent(`Portfolio message from ${form.name}`);
-    const body = encodeURIComponent(`${form.message}\n\nFrom: ${form.name} (${form.email})`);
-    window.location.href = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
-    setLoading(false);
+    setStatus("sending");
+    try {
+      await emailjs.send(serviceId, templateId, {
+        name: form.name,
+        email: form.email,
+        message: form.message,
+        time: new Date().toISOString(),
+      }, publicKey);
+      setForm(initialForm);
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   };
+
+  const sending = status === "sending";
 
   return (
     <div className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden`}>
@@ -72,7 +73,7 @@ const Contact = () => {
           </a>
         </div>
 
-        <form ref={formRef} onSubmit={handleSubmit} className='mt-8 flex flex-col gap-8'>
+        <form onSubmit={handleSubmit} className='mt-8 flex flex-col gap-8'>
           <label className='flex flex-col'>
             <span className='text-white font-medium mb-4'>Your Name</span>
             <input
@@ -82,6 +83,7 @@ const Contact = () => {
               onChange={handleChange}
               placeholder="What's your name?"
               required
+              readOnly={sending}
               className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
             />
           </label>
@@ -94,6 +96,7 @@ const Contact = () => {
               onChange={handleChange}
               placeholder="What's your email address?"
               required
+              readOnly={sending}
               className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
             />
           </label>
@@ -106,16 +109,24 @@ const Contact = () => {
               onChange={handleChange}
               placeholder='What would you like to say?'
               required
+              readOnly={sending}
               className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
             />
           </label>
 
           <button
             type='submit'
-            className='bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary'
+            disabled={sending}
+            className='bg-tertiary py-3 px-8 rounded-xl w-fit text-white font-bold shadow-md shadow-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-300 disabled:cursor-wait disabled:opacity-70'
           >
-            {loading ? "Sending..." : "Send"}
+            {sending ? "Sending…" : canSendDirectly ? "Send message" : "Open email draft"}
           </button>
+          <div role='status' className='text-sm text-secondary empty:hidden'>
+            {status === "sent" && "Thanks. Your message was sent."}
+            {status === "error" && (
+              <>Your message couldn’t be sent. Try again or <a href={`mailto:${emailAddress}`} className='underline'>email me directly</a>.</>
+            )}
+          </div>
         </form>
       </motion.div>
 

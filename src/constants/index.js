@@ -94,7 +94,7 @@ const experiences = [
     date: "Feb 2024 - Present · Remote, Addis Ababa",
     points: [
       "Build healthcare web features with React, Python, FastAPI, Django, PostgreSQL, and REST APIs.",
-      "Contribute to Encephalon, an AI inference engine for DICOM pathology and measurements, and Reviewer, which compares human and AI imaging analyses.",
+      "Contribute to a medical imaging AI engine that analyzes DICOM images for pathology and measurements, and to Reviewer, which compares human and AI imaging analyses.",
       "Designed a hospital-facing API platform for securely delivering AI inference services to medical networks.",
       "Deploy and automate services on Google Cloud with GKE, Cloud Run, Terraform, and CI/CD improvements.",
       "Build internal tools for billing, real estate, and promotional media workflows.",
