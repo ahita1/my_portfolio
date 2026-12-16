@@ -186,9 +186,24 @@ const projects = [
       { name: "PostgreSQL", color: "green-text-gradient" },
       { name: "Vue.js", color: "pink-text-gradient" },
     ],
-    visual: "Fintech · APIs",
+    image: "/santimpay-checkout.png",
+    imageAlt: "SantimPay checkout on a laptop showing bank, mobile wallet, and card payment options",
     website: "https://www.santimpay.com/",
     websiteLabel: "Visit SantimPay",
+  },
+  {
+    id: "sebat-travel",
+    name: "Sebat Travel",
+    description:
+      "I worked across the frontend and backend of a travel and visa consultation platform. Travelers can browse curated packages, request visa guidance, and manage bookings through their accounts.",
+    tags: [
+      { name: "Django", color: "blue-text-gradient" },
+      { name: "React", color: "green-text-gradient" },
+      { name: "Tailwind CSS", color: "pink-text-gradient" },
+    ],
+    image: "/sebat-travel-preview.jpg",
+    imageAlt: "Sebat Travel homepage collage of destinations including Greece, Turkey, and Dubai",
+    website: "https://sebat-travel-front.vercel.app/",
   },
   {
     name: "University Inventory Management",
