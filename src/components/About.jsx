@@ -54,13 +54,13 @@ const About = () => {
         </div>
 
         <img
-          src='/ahunem-portrait.jpg'
-          alt='Ahunem Nigussie smiling outdoors'
-          width={800}
-          height={1000}
+          src='/ahunem-portrait-cutout.png'
+          alt='Ahunem Nigussie smiling'
+          width={640}
+          height={800}
           loading='lazy'
           decoding='async'
-          className='mx-auto h-auto w-full max-w-[220px] rounded-[20px] border border-white/15 lg:max-w-none'
+          className='mx-auto h-auto w-full max-w-[220px] [mask-image:linear-gradient(to_bottom,#000_86%,transparent)] lg:max-w-none'
         />
       </div>
 
