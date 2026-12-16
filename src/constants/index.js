@@ -163,15 +163,18 @@ const projects = [
     imageAlt: "Illustration of translucent violet imaging layers",
   },
   {
-    name: "Real Estate Mobile App",
+    id: "scenestate-ai",
+    name: "SceneState AI",
     description:
-      "Cross-platform property app with real-time listings, agency portals, account management, and REST-backed synchronization for iOS and Android.",
+      "Our team at Ethix built an AI pipeline that turns property photos, walkthrough footage, and listing details into virtual tours. It selects highlights, sequences rooms, and renders the finished video.",
     tags: [
-      { name: "Flutter", color: "blue-text-gradient" },
-      { name: "REST APIs", color: "green-text-gradient" },
-      { name: "Mobile", color: "pink-text-gradient" },
+      { name: "Gemini API", color: "blue-text-gradient" },
+      { name: "Video Automation", color: "green-text-gradient" },
+      { name: "Google Cloud", color: "pink-text-gradient" },
     ],
-    visual: "Property · Mobile",
+    image: "/scenestate-preview.webp",
+    imageAlt: "A presenter in a kitchen from the SceneState virtual tour demo",
+    website: "https://scenestate.ai/",
   },
   {
     name: "Fintech & Digital Banking",
