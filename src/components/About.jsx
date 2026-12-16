@@ -38,17 +38,31 @@ const ServiceCard = ({ index, title, icon }) => (
 const About = () => {
   return (
     <>
-      <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>About Me</p>
-        <h2 className={styles.sectionHeadText}>About me.</h2>
-      </motion.div>
+      <div className='grid max-w-6xl items-center gap-8 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-14'>
+        <div>
+          <motion.div variants={textVariant()}>
+            <p className={styles.sectionSubText}>About Me</p>
+            <h2 className={styles.sectionHeadText}>About me.</h2>
+          </motion.div>
 
-      <motion.p
-        variants={fadeIn("", "", 0.1, 1)}
-        className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
-      >
-        I'm a full-stack software and AI engineer with experience building healthcare, fintech, mobile, and cloud-hosted products. I work across React and Vue interfaces, Python APIs, PostgreSQL data systems, and Google Cloud deployments. My recent work includes medical imaging AI integrations, hospital API infrastructure, and internal tools. I earned a BSc in Software Engineering from Debre Markos University, graduating with a 3.82 / 4.00 GPA.
-      </motion.p>
+          <motion.p
+            variants={fadeIn("", "", 0.1, 1)}
+            className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
+          >
+            I'm a full-stack software and AI engineer with experience building healthcare, fintech, mobile, and cloud-hosted products. I work across React and Vue interfaces, Python APIs, PostgreSQL data systems, and Google Cloud deployments. My recent work includes medical imaging AI integrations, hospital API infrastructure, and internal tools. I earned a BSc in Software Engineering from Debre Markos University, graduating with a 3.82 / 4.00 GPA.
+          </motion.p>
+        </div>
+
+        <img
+          src='/ahunem-portrait.jpg'
+          alt='Ahunem Nigussie smiling outdoors'
+          width={800}
+          height={1000}
+          loading='lazy'
+          decoding='async'
+          className='mx-auto h-auto w-full max-w-[220px] rounded-[20px] border border-white/15 lg:max-w-none'
+        />
+      </div>
 
       <div className='mt-20 flex flex-wrap gap-10'>
         {services.map((service, index) => (
