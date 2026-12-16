@@ -58,7 +58,7 @@ const ExperienceCard = ({ experience }) => {
           href={experience.profileUrl}
           target='_blank'
           rel='noopener noreferrer'
-          className={`mt-4 ${styles.textLink}`}
+          className={`mt-4 ${styles.profileLink}`}
         >
           View {experience.company_name} profile<span aria-hidden='true'>↗</span>
         </a>

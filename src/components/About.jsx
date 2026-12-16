@@ -52,12 +52,15 @@ const About = () => {
             I'm a full-stack software and AI engineer with experience building healthcare, fintech, mobile, and cloud-hosted products. I work across React and Vue interfaces, Python APIs, PostgreSQL data systems, and Google Cloud deployments. My recent work includes medical imaging AI integrations, hospital API infrastructure, and internal tools. I earned a BSc in Software Engineering from Debre Markos University, graduating with a 3.82 / 4.00 GPA.
           </motion.p>
 
-          <div className='mt-5 flex flex-wrap gap-x-5 gap-y-2'>
-            <a href={profileUrls.linkedIn} target='_blank' rel='noopener noreferrer' className={styles.textLink}>
+          <div className='mt-5 flex flex-wrap gap-3'>
+            <a href={profileUrls.linkedIn} target='_blank' rel='noopener noreferrer' className={styles.profileLink}>
               LinkedIn<span aria-hidden='true'>↗</span>
             </a>
-            <a href={profileUrls.gitHub} target='_blank' rel='noopener noreferrer' className={styles.textLink}>
+            <a href={profileUrls.gitHub} target='_blank' rel='noopener noreferrer' className={styles.profileLink}>
               GitHub<span aria-hidden='true'>↗</span>
+            </a>
+            <a href={profileUrls.upwork} target='_blank' rel='noopener noreferrer' className={styles.profileLink}>
+              Upwork<span aria-hidden='true'>↗</span>
             </a>
           </div>
         </div>

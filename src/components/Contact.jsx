@@ -62,12 +62,12 @@ const Contact = () => {
         <p className={styles.sectionSubText}>Get in touch with Ahunem</p>
         <h3 className={styles.sectionHeadText}>Contact.</h3>
 
-        <div className='mt-5 flex flex-wrap gap-x-5 gap-y-2'>
-          <a href={`mailto:${emailAddress}`} className={styles.textLink}>Email</a>
-          <a href={profileUrls.linkedIn} target='_blank' rel='noopener noreferrer' className={styles.textLink}>
+        <div className='mt-5 flex flex-wrap gap-3'>
+          <a href={`mailto:${emailAddress}`} className={styles.profileLink}>Email</a>
+          <a href={profileUrls.linkedIn} target='_blank' rel='noopener noreferrer' className={styles.profileLink}>
             LinkedIn<span aria-hidden='true'>↗</span>
           </a>
-          <a href={profileUrls.upwork} target='_blank' rel='noopener noreferrer' className={styles.textLink}>
+          <a href={profileUrls.upwork} target='_blank' rel='noopener noreferrer' className={styles.profileLink}>
             Hire me on Upwork<span aria-hidden='true'>↗</span>
           </a>
         </div>
