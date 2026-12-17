@@ -23,8 +23,12 @@ export const navLinks = [
     title: "About",
   },
   {
+    id: "projects",
+    title: "Projects",
+  },
+  {
     id: "work",
-    title: "Work",
+    title: "Experience",
   },
   {
     id: "contact",
@@ -138,16 +142,18 @@ const experiences = [
   },
 ];
 
+const videoPipelineDiagram = "/ai-video-production-pipeline.png";
+
 const projects = [
   {
     id: "bidbeam-ai",
     name: "BidBeam AI",
     description:
-      "I helped build this iOS and Android app for contractors. It uses AI to turn jobsite photos, videos, and voice notes into scopes of work, editable estimates, and client proposals.",
+      "BidBeam AI turns contractors’ jobsite photos, videos, and voice notes into scopes of work, editable estimates, and client proposals. I built backend features, integrated AI-powered estimation, deployed the backend to Google Cloud Run, and published the app on Google Play and the Apple App Store.",
     tags: [
-      { name: "Mobile", color: "blue-text-gradient" },
-      { name: "Applied AI", color: "green-text-gradient" },
-      { name: "Estimating", color: "pink-text-gradient" },
+      { name: "Backend", color: "blue-text-gradient" },
+      { name: "AI Estimation", color: "green-text-gradient" },
+      { name: "Cloud Run", color: "pink-text-gradient" },
     ],
     website: "https://bidbeam.ai/",
     screenshots: [
@@ -155,6 +161,22 @@ const projects = [
       { src: "/bidbeam/scope.webp", alt: "Use AI to turn jobsite details into a scope of work" },
       { src: "/bidbeam/price.webp", alt: "Estimate labor and materials using local pricing" },
     ],
+  },
+  {
+    id: "ai-video-production-pipeline",
+    name: "AI Video Production Pipeline",
+    description:
+      "For a freelance project, I built a Python pipeline that automates video production and uses Remotion to render finished videos from AI-generated content.",
+    tags: [
+      { name: "Python", color: "blue-text-gradient" },
+      { name: "Remotion", color: "green-text-gradient" },
+      { name: "Video Automation", color: "pink-text-gradient" },
+    ],
+    image: videoPipelineDiagram,
+    imageAlt: "Workflow diagram showing AI-generated content fed into a Python workflow and rendered with Remotion",
+    imageFit: "contain",
+    website: videoPipelineDiagram,
+    websiteLabel: "View full-size diagram",
   },
   {
     id: "hospital-ai-integration",

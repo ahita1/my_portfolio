@@ -16,6 +16,7 @@ const ProjectCard = ({
   tags,
   image,
   imageAlt,
+  imageFit = "cover",
   screenshots,
   source_code_link,
   visual,
@@ -39,7 +40,7 @@ const ProjectCard = ({
               src={image}
               alt={imageAlt ?? `${name} project preview`}
               loading='lazy'
-              className='w-full h-full object-cover'
+              className={`w-full h-full ${imageFit === "contain" ? "bg-primary object-contain" : "object-cover"}`}
             />
           ) : screenshots ? (
             <div className='flex h-full'>
