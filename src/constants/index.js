@@ -236,6 +236,7 @@ const projects = [
     website: "https://sebat-travel-front.vercel.app/",
   },
   {
+    id: "university-inventory-management",
     name: "University Inventory Management",
     description:
       "Final project: an inventory tracking platform for university department assets, with administrative workflows and REST APIs for campus-wide updates and record keeping.",
@@ -244,7 +245,8 @@ const projects = [
       { name: "Django", color: "green-text-gradient" },
       { name: "SQL", color: "pink-text-gradient" },
     ],
-    visual: "Education · Full-stack",
+    image: "/university-inventory-management.jpg",
+    imageAlt: "Illustration of a laptop showing an inventory list beside a barcode scanner and tagged equipment",
   },
 ];
 
