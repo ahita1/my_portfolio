@@ -216,9 +216,10 @@ const projects = [
       { name: "PostgreSQL", color: "green-text-gradient" },
       { name: "Vue.js", color: "pink-text-gradient" },
     ],
-    image: "/santimpay-checkout.png",
-    imageAlt: "SantimPay checkout on a laptop showing bank, mobile wallet, and card payment options",
-    website: "https://www.santimpay.com/",
+    image: "/santimpay-website.jpg",
+    imageAlt: "SantimPay's official homepage showing a payment terminal, a mobile payment, and an electronic receipt",
+    imageFit: "contain",
+    website: "https://santimpay.com/",
     websiteLabel: "Visit SantimPay",
   },
   {
