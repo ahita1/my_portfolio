@@ -246,7 +246,7 @@ const projects = [
       { name: "SQL", color: "pink-text-gradient" },
     ],
     image: "/university-inventory-management.jpg",
-    imageAlt: "DMU Inventory System dashboard showing category and status filters and sample stock records",
+    imageAlt: "DMU Inventory dashboard with stock totals, search and filters, and a table of sample inventory records",
     imageFit: "contain",
   },
 ];
