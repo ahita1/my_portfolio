@@ -195,7 +195,7 @@ const projects = [
     id: "scenestate-ai",
     name: "SceneState AI",
     description:
-      "Our team at Ethix built an AI pipeline that turns property photos, walkthrough footage, and listing details into virtual tours. It selects highlights, sequences rooms, and renders the finished video.",
+      "I built SceneState AI with my team at Ethix. It turns property photos, walkthrough footage, and listing details into virtual tours by selecting highlights, sequencing rooms, and rendering the final video.",
     tags: [
       { name: "Gemini API", color: "blue-text-gradient" },
       { name: "Video Automation", color: "green-text-gradient" },
